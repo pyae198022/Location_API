@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.spring.rest.api.dto.StateSearch;
 import com.spring.rest.model.entity.State;
 import com.spring.rest.model.repo.StateRepo;
 
@@ -19,8 +20,8 @@ public class StateApi {
 	private StateRepo repo;
 
 	@GetMapping
-	List<State> getAllStates() {
-		return repo.findAll();
+	List<State> search(StateSearch search) {
+		return repo.search(search.querFunc());
 	}
 	
 	@GetMapping("{id}")
